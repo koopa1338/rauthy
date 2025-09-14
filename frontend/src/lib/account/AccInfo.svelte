@@ -134,6 +134,11 @@
     </div>
 
     <div class={classRow}>
+        <div class={classLabel}>{t.account.preferredUsername}</div>
+        <span class="value">{user.preferred_username}</span>
+    </div>
+
+    <div class={classRow}>
         <div class={classLabel}>{t.account.user} ID</div>
         <span class="value">{user.id}</span>
     </div>

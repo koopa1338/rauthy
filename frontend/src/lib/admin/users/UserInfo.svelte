@@ -56,6 +56,7 @@
     let email = $state('');
     let givenName = $state('');
     let familyName = $state('');
+    let preferredUsername = $state('');
     let languages = $derived(useI18nConfig().common()?.map(l => l as string));
     let language: Language = $state('en');
 
@@ -119,6 +120,7 @@
             email = user.email;
             givenName = user.given_name;
             familyName = user.family_name || '';
+            preferredUsername = user.preferred_username;
             language = user.language;
 
             birthdate = user.user_values?.birthdate || '';
@@ -186,6 +188,9 @@
             } else {
                 payload.del.push('family_name');
             }
+        }
+        if (preferredUsername !== userOrig?.preferred_username) {
+            payload.put.push({key: 'preferred_username', value: preferredUsername});
         }
         if (language !== userOrig?.language) {
             if (language) {
@@ -381,6 +386,15 @@
                         autocomplete="off"
                         label={t.account.familyName}
                         placeholder={t.account.familyName}
+                        pattern={PATTERN_USER_NAME}
+                />
+
+                <Input
+                        bind:value={preferredUsername}
+                        autocomplete="off"
+                        label={t.account.preferredUsername}
+                        placeholder={t.account.preferredUsername}
+                        required
                         pattern={PATTERN_USER_NAME}
                 />
 

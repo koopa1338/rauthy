@@ -31,6 +31,7 @@
         let email = params.get('email');
         let given_name = params.get('given_name');
         let pow = params.get('pow');
+        let preferred_username = params.get('preferred_username');
 
         if (!email || !given_name || !pow) {
             console.error('email, given_name, pow missing');
@@ -46,6 +47,7 @@
             email,
             given_name,
             family_name: params.get('family_name') || undefined,
+            preferred_username,
             pow,
             redirect_uri: params.get('redirect_uri') || undefined,
         };
@@ -117,6 +119,13 @@
                         autocomplete="family-name"
                         label={t.account.familyName}
                         placeholder={t.account.familyName}
+                        pattern={PATTERN_USER_NAME}
+                />
+                <Input
+                        name="preferred_username"
+                        autocomplete="off"
+                        label={t.account.preferredUsername}
+                        placeholder={t.account.preferredUsername}
                         pattern={PATTERN_USER_NAME}
                 />
 

@@ -5,6 +5,8 @@ export interface NewUserRegistrationRequest {
     given_name: string,
     /// Validation: PATTERN_USER_NAME
     family_name?: string,
+    /// Validation: PATTERN_USER_NAME
+    preferred_username: string,
     /// Validation: PATTERN_URI
     pow: string,
     /// Validation: PATTERN_URI

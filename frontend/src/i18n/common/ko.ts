@@ -80,6 +80,7 @@ export const I18nKo: I18n = {
         emailUpdateConfirm: "이메일 주소가 아직 변경되지 않았습니다. 확인 링크가 포함된 메시지가 새 주소로 전송되었습니다.\n메세지의 승인 링크를 클릭해야 합니다. 확인이 완료되면 새 주소로 변경됩니다.",
         emailVerified: "이메일 인증",
         familyName: "성",
+        preferredUsername: "TODO",
         federatedConvertPassword1: "이 계정은 연결된 계정입니다. 즉, 외부 인증 공급자를 통해 로그인이 이루어집니다. 현재 공급자는 다음과 같습니다:",
         federatedConvertPassword2: "이메일을 통해 비밀번호 초기화를 요청할 수 있습니다.\n완료 후 이 계정에 로컬 비밀번호가 추가되며, 외부 공급자 또는 로컬 비밀번호를 사용하여 로그인할 수 있습니다. 초기화를 요청하겠습니까?",
         generateRandom: "무작위로 생성",

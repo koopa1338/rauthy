@@ -80,6 +80,7 @@ export const I18nEn: I18n = {
         emailUpdateConfirm: "The E-Mail address has not been updated yet. A message has been\nsent out to your new address. You need to click the confirmation link inside it. Once it has been\nconfirmed, your new address will be updated.",
         emailVerified: "E-Mail verified",
         familyName: "Family Name",
+        preferredUsername: "Preferred Username",
         federatedConvertPassword1: "You have a federated account. This means you log in\nby using an external authentication provider. Your current provider is:",
         federatedConvertPassword2: "You can request a password reset via email. This will\nadd a local password to your account upon completion. You would then be able to log in via your\nexternal provider or by local password. Do you want to request a reset?",
         generateRandom: "Generate Randomly",

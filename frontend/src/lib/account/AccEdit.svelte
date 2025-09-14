@@ -38,6 +38,7 @@
         const email = params.get('email');
         const familyName = params.get('family_name') || undefined;
         const givenName = params.get('given_name') || undefined;
+        const preferredUsername = params.get('preferred_username');
         const birthdate = params.get('birthdate') || undefined;
         const phone = params.get('phone')?.replaceAll(' ', '') || undefined;
         const street = params.get('street') || undefined;
@@ -49,6 +50,7 @@
             email,
             family_name: familyName,
             given_name: givenName,
+            preferred_username: preferredUsername,
         };
         if (birthdate || phone || street || zip || city || country) {
             payload.user_values = {
@@ -113,6 +115,16 @@
                         label={t.account.familyName}
                         placeholder={t.account.familyName}
                         value={user.family_name}
+                        maxLength={32}
+                        pattern={PATTERN_USER_NAME}
+                />
+                <Input
+                        name="preferred_username"
+                        autocomplete="off"
+                        label={t.account.preferredUsername}
+                        placeholder={t.account.preferredUsername}
+                        value={user.preferredUsername}
+                        required
                         maxLength={32}
                         pattern={PATTERN_USER_NAME}
                 />

@@ -85,6 +85,7 @@ pub struct User {
     pub email: String,
     pub given_name: String,
     pub family_name: Option<String>,
+    pub preferred_username: String,
     pub password: Option<String>,
     pub roles: String,
     pub groups: Option<String>,
@@ -107,7 +108,7 @@ impl Debug for User {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "User {{ id: {}, email: {}, given_name: {}, family_name: {:?}, password: <hidden>, \
+            "User {{ id: {}, email: {}, given_name: {}, family_name: {:?}, preferred_username: {:?}, password: <hidden>, \
         roles: {}, groups: {:?}, enabled: {}, email_verified: {}, password_expires: {:?}, \
         created_at: {}, last_login: {:?}, last_failed_login: {:?}, failed_login_attempts: {:?}, \
         language: {}, webauthn_user_id: {:?}, user_expires: {:?}, auth_provider_id: {:?}, \
@@ -116,6 +117,7 @@ impl Debug for User {
             self.email,
             self.given_name,
             self.family_name,
+            self.preferred_username,
             self.roles,
             self.groups,
             self.enabled,
@@ -142,6 +144,7 @@ impl From<tokio_postgres::Row> for User {
             email: row.get("email"),
             given_name: row.get("given_name"),
             family_name: row.get("family_name"),
+            preferred_username: row.get("preferred_username"),
             password: row.get("password"),
             roles: row.get("roles"),
             groups: row.get("groups"),
@@ -258,6 +261,7 @@ impl User {
             email: req_data.email.to_lowercase(),
             given_name: req_data.given_name,
             family_name: req_data.family_name,
+            preferred_username: req_data.preferred_username,
             ..Default::default()
         };
         new_user.language = lang;
@@ -639,6 +643,7 @@ LIMIT $2"#;
                     email: row.get("email"),
                     given_name: row.get("given_name"),
                     family_name: row.get("family_name"),
+                    preferred_username: row.get("preferred_username"),
                     password: None,
                     roles: row.get("roles"),
                     groups: row.get("groups"),
@@ -676,6 +681,7 @@ LIMIT $2"#;
                     email: row.get("email"),
                     given_name: row.get("given_name"),
                     family_name: row.get("family_name"),
+                    preferred_username: row.get("preferred_username"),
                     password: None,
                     roles: row.get("roles"),
                     groups: row.get("groups"),
@@ -1865,6 +1871,7 @@ impl Default for User {
             email: String::default(),
             given_name: String::default(),
             family_name: None,
+            preferred_username: String::default(),
             password: None,
             roles: String::default(),
             groups: None,
@@ -1892,6 +1899,7 @@ impl From<User> for UserResponseSimple {
             email: u.email,
             given_name: u.given_name,
             family_name: u.family_name,
+            preferred_username: u.preferred_username,
             created_at: u.created_at,
             last_login: u.last_login,
             picture_id: u.picture_id,
@@ -1913,6 +1921,7 @@ mod tests {
             email: "admin@localhost".to_string(),
             given_name: "Admin".to_string(),
             family_name: Some("Rauthy".to_string()),
+            preferred_username: "Admin".to_string(),
             password: Some("SoSafeNOTHash".to_string()),
             roles: "rauthy_admin,admin".to_string(),
             groups: Some("admin,user".to_string()),
@@ -1976,6 +1985,7 @@ mod tests {
             email: "admin@localhost".to_string(),
             given_name: "Admin".to_string(),
             family_name: Some("Rauthy".to_string()),
+            preferred_username: "Admin".to_string(),
             password: Some("$argon2id$v=19$m=16384,t=3,p=2$l8F0ar1wSQsce+OdPgYbhg$I2XrvC/XRW+22eI2ptBg5GQp3SHjgSQXsfstuTZne1I".to_string()),
             roles: "rauthy_admin,admin".to_string(),
             groups: Some("admin,user".to_string()),

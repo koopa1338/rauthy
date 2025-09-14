@@ -85,6 +85,9 @@ pub struct NewUserRegistrationRequest {
     /// Validation: `[a-zA-Z0-9À-ÿ-'\\s]{1,32}`
     #[validate(regex(path = "*RE_USER_NAME", code = "[a-zA-Z0-9À-ɏ-'\\s]{1,32}"))]
     pub given_name: String,
+    /// Validation: `[a-zA-Z0-9À-ÿ-'\\s]{1,32}`
+    #[validate(regex(path = "*RE_USER_NAME", code = "[a-zA-Z0-9À-ɏ-'\\s]{1,32}"))]
+    pub preferred_username: String,
     /// Validation: `[a-zA-Z0-9,.:/_\-&?=~#!$'()*+%]+`
     #[validate(regex(path = "*RE_URI", code = "[a-zA-Z0-9,.:/_\\-&?=~#!$'()*+%]+"))]
     pub pow: String,
@@ -522,6 +525,7 @@ pub struct UserResponseSimple {
     pub email: String,
     pub given_name: String,
     pub family_name: Option<String>,
+    pub preferred_username: String,
     pub created_at: i64,
     pub last_login: Option<i64>,
     pub picture_id: Option<String>,
@@ -534,6 +538,7 @@ impl From<tokio_postgres::Row> for UserResponseSimple {
             email: row.get("email"),
             given_name: row.get("given_name"),
             family_name: row.get("family_name"),
+            preferred_username: row.get("preferred_username"),
             created_at: row.get("created_at"),
             last_login: row.get("last_login"),
             picture_id: row.get("picture_id"),

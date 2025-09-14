@@ -80,6 +80,7 @@ export const I18nZh: I18n = {
         emailUpdateConfirm: "电子邮件地址未被更新。我们已向您的新邮箱发送了一封消息。\n您需要点击其中的确认链接，电子邮件地址将在被确认后更新。",
         emailVerified: "已验证电子邮箱",
         familyName: "姓",
+        preferredUsername: "TODO",
         federatedConvertPassword1: "您有一个联合账户。\n这意味着您是通过外部鉴权提供者登陆的。您当前的提供者是：",
         federatedConvertPassword2: "您可以通过电子邮件请求密码重置。这将向您的本地账户添加密码，\n之后您可以通过本地密码或您的外部提供者进行登陆。您想要请求密码重置吗？",
         generateRandom: "随机生成",

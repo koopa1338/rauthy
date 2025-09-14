@@ -41,6 +41,7 @@
     let email = $state('');
     let givenName = $state('');
     let familyName = $state('');
+    let preferredUsername = $state('');
     let languages = $derived(useI18nConfig().common()?.map(l => l as string));
     let language: Language = $state('en');
 
@@ -76,6 +77,7 @@
             email,
             given_name: givenName,
             family_name: familyName || undefined,
+            preferred_username: preferredUsername,
             language,
             groups: groupsItems.filter(i => i.selected).map(i => i.name),
             roles: rolesItems.filter(i => i.selected).map(i => i.name),
@@ -117,6 +119,15 @@
                 autocomplete="off"
                 label={t.account.familyName}
                 placeholder={t.account.familyName}
+                pattern={PATTERN_USER_NAME}
+        />
+
+        <Input
+                bind:value={preferredUsername}
+                autocomplete="off"
+                label={t.account.preferredUsername}
+                placeholder={t.account.preferredUsername}
+                required
                 pattern={PATTERN_USER_NAME}
         />
 

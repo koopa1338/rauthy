@@ -80,6 +80,7 @@ export const I18nNb: I18n = {
         emailUpdateConfirm: "E-postadressen er ikke oppdatert ennå. En melding med bekreftelseslenke er sendt til den nye adressen. Oppdateringen må bekreftes via lenken. Etter bekreftelse settes den nye adressen.",
         emailVerified: "E-post verifisert",
         familyName: "Etternavn",
+        preferredUsername: "TODO",
         federatedConvertPassword1: "Dette er en tilknyttet konto. Det betyr at innlogging skjer via ekstern leverandør. Nåværende leverandør er:",
         federatedConvertPassword2: "Du kan be om tilbakestilling av passord via e-post. Dette vil legge til et lokalt passord til denne kontoen. Etterpå kan du logge inn enten med ekstern leverandør eller lokalt passord. Be om tilbakestilling av passord?",
         generateRandom: "Generert tilfeldig",

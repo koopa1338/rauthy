@@ -61,6 +61,7 @@ export interface I18n {
         emailUpdateConfirm: string,
         emailVerified: string,
         familyName: string,
+        preferredUsername: string,
         federatedConvertPassword1: string,
         federatedConvertPassword2: string,
         generateRandom: string,
